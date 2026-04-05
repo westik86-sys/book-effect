@@ -1,0 +1,115 @@
+:root {
+  --paper: #f4ead6;
+  --paper-deep: #eadabd;
+  --ink: #21160f;
+  --ink-soft: rgba(33, 22, 15, 0.8);
+  --grain: rgba(110, 82, 54, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(255, 248, 236, 0.92), transparent 34%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", serif;
+  overflow: hidden;
+}
+
+.page {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.48;
+  background:
+    linear-gradient(transparent 0%, rgba(255, 255, 255, 0.08) 100%),
+    radial-gradient(circle at 20% 20%, var(--grain) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 30%, var(--grain) 0 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, var(--grain) 0 1px, transparent 1px);
+  background-size: auto, 18px 18px, 24px 24px, 20px 20px;
+  pointer-events: none;
+}
+
+.ink-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.manuscript {
+  position: relative;
+  z-index: 1;
+  width: min(700px, 100%);
+  height: 100%;
+  padding: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.copy {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.layout-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.2));
+}
+
+.layout-line {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.layout-line.is-justified {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5ch;
+  white-space: normal;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 16px;
+  }
+
+  .manuscript {
+    width: min(100%, 560px);
+    padding: 18px;
+  }
+}
